@@ -115,6 +115,9 @@ export const ContactSection: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                       type="text"
+                      name="name"
+                      aria-label="Your Name"
+                      autoComplete="name"
                       placeholder="Your Name"
                       required
                       value={name}
@@ -123,6 +126,9 @@ export const ContactSection: React.FC = () => {
                     />
                     <input
                       type="email"
+                      name="email"
+                      aria-label="Your Email Address"
+                      autoComplete="email"
                       placeholder="Your Email Address"
                       required
                       value={email}
@@ -132,6 +138,8 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <textarea
                     rows={3}
+                    name="message"
+                    aria-label="Project inquiry message"
                     placeholder="Tell me a bit about your product, timeline, or idea..."
                     required
                     value={message}

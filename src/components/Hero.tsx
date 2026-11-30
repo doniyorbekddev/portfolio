@@ -44,6 +44,9 @@ export const Hero: React.FC<HeroProps> = () => {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold text-[#1D1D1F] tracking-tight-apple leading-[1.08] max-w-4xl mx-auto font-sans"
         >
+          <span className="sr-only">
+            {portfolioData.personal.fullName} — {portfolioData.personal.title}.{' '}
+          </span>
           Obsessive about craft.{' '}
           <span className="bg-gradient-to-r from-[#1D1D1F] via-[#434346] to-[#86868B] bg-clip-text text-transparent">
             Engineered with motion.

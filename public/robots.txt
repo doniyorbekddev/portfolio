@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-olive-psi-75.vercel.app/sitemap.xml

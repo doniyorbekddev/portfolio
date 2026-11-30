@@ -19,12 +19,12 @@ export default {
       },
       fontFamily: {
         sans: [
+          '"Inter Variable"',
           'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
           '"SF Pro Text"',
           '"SF Pro Display"',
-          '"Plus Jakarta Sans"',
           'system-ui',
           'sans-serif',
         ],

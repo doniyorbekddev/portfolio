@@ -58,7 +58,7 @@ export const portfolioData = {
     },
     contact: {
       email: "doniyorbek@example.com",
-      github: "https://github.com",
+      github: "https://github.com/doniyorbekddev",
       linkedin: "https://linkedin.com",
       telegram: "https://t.me",
       twitter: "https://twitter.com",

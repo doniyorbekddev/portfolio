@@ -37,17 +37,27 @@ export function App() {
         style={{ scaleX }}
       />
 
+      {/* Skip to main content link for keyboard & screen reader users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#1D1D1F] focus:text-white focus:text-xs focus:font-medium focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       {/* Navigation */}
       <Navbar onOpenContact={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} />
 
       {/* Main Content Sections */}
-      <main>
+      <main id="main-content">
         <Hero />
         <BentoGrid />
         <Projects />
         <Experience />
-        <ContactSection />
       </main>
+
+      {/* Footer & Contact Landmark */}
+      <ContactSection />
 
       {/* Floating Scroll to Top Pill */}
       {showScrollTop && (

@@ -77,7 +77,7 @@ export const Projects: React.FC = () => {
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
         {filteredProjects.map((project, index) => (
-          <motion.div
+          <motion.article
             key={project.id}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -90,9 +90,10 @@ export const Projects: React.FC = () => {
             <div className="relative aspect-[16/10] overflow-hidden bg-[#F5F5F7]">
               <img
                 src={project.image}
-                alt={project.title}
+                alt={`${project.title} — ${project.subtitle}`}
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <span className="apple-pill-btn bg-white/95 text-[#1D1D1F] text-xs px-4 py-2 font-medium shadow-md flex items-center gap-1.5">
@@ -158,7 +159,7 @@ export const Projects: React.FC = () => {
                 )}
               </div>
             </div>
-          </motion.div>
+          </motion.article>
         ))}
       </div>
 

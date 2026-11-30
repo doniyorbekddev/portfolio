@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-[14px] font-normal text-[#1D1D1F]/80">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 text-[14px] font-normal text-[#1D1D1F]/80">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -95,6 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="md:hidden p-2 text-[#1D1D1F] hover:text-black focus:outline-none"
           aria-label="Toggle Menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
