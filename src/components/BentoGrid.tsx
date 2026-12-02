@@ -11,7 +11,6 @@ import {
   Compass, 
   Cpu, 
   Layers, 
-  CheckCircle2,
   ArrowUpRight
 } from 'lucide-react';
 
@@ -48,7 +47,7 @@ export const BentoGrid: React.FC = () => {
           Engineered down to the last pixel.
         </h2>
         <p className="mt-4 text-base sm:text-lg text-[#86868B] leading-relaxed">
-          Inspired by Apple's philosophy of synthesis — where design and engineering are not separate steps, but a single continuous dialogue.
+          Design and code as one continuous process — from the first Figma frame to a working product.
         </p>
       </div>
 
@@ -74,7 +73,7 @@ export const BentoGrid: React.FC = () => {
             </h3>
             
             <p className="mt-4 text-[#86868B] text-base leading-relaxed">
-              I believe the best user interfaces feel invisible — responsive to intuition rather than instruction. Every animation curve is tuned with spring stiffness, every layout respects proportional hierarchy, and every line of TypeScript is structured for resilience.
+              I believe the best interfaces feel simple and obvious. I keep components small and reusable, layouts clear, and code readable — the same habits I teach my students.
             </p>
           </div>
 
@@ -104,7 +103,7 @@ export const BentoGrid: React.FC = () => {
               <Cpu className="w-3.5 h-3.5 text-[#5856D6]" />
               <span>Career Benchmarks</span>
             </div>
-            <span className="text-[11px] font-mono text-[#86868B] uppercase">Verified Metrics</span>
+            <span className="text-[11px] font-mono text-[#86868B] uppercase">At a Glance</span>
           </div>
 
           {/* 2x2 Metric Grid */}
@@ -127,12 +126,6 @@ export const BentoGrid: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-6 pt-4 border-t border-black/[0.05] text-xs text-[#86868B] flex items-center justify-between">
-            <span>Core Web Vitals Standard</span>
-            <span className="text-emerald-600 font-semibold flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3" /> 100% Performance
-            </span>
-          </div>
         </motion.div>
 
         {/* Bento 3: Live Location & Timezone (Col 4) */}
@@ -165,7 +158,7 @@ export const BentoGrid: React.FC = () => {
           <div className="mt-8 pt-6 border-t border-black/[0.05] relative z-10">
             <div className="flex items-center gap-2 text-xs text-[#86868B] mb-1">
               <Clock className="w-3.5 h-3.5 text-[#0071E3]" />
-              <span>Local Time ({portfolioData.personal.location.timezone.split('/')[1]})</span>
+              <span>Local Time ({portfolioData.personal.location.city})</span>
             </div>
             <div className="text-2xl font-mono font-semibold text-[#1D1D1F] tracking-tight">
               {time || '12:00:00 PM'}
@@ -230,18 +223,18 @@ export const BentoGrid: React.FC = () => {
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5 text-purple-600" />
-                <span>Figma Tokens</span>
+                <span>Figma</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-blue-600" />
-                <span>Micro-Interactions</span>
+                <span>Responsive UI</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5 text-amber-500" />
-                <span>Zero Layout Shift</span>
+                <span>Clean Code</span>
               </span>
             </div>
-            <span className="font-mono text-[11px] text-[#1D1D1F]">TypeScript 5.7+</span>
+            <span className="font-mono text-[11px] text-[#1D1D1F]">React.js · Next.js</span>
           </div>
         </motion.div>
 
@@ -250,13 +243,13 @@ export const BentoGrid: React.FC = () => {
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-white/90 mb-4 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
-              <span>Human Interface Principles</span>
+              <span>How I Work</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight-apple">
-              Crafting clarity, depth, and intentional delight.
+              Clear interfaces, clean code, practical teaching.
             </h3>
             <p className="mt-2 text-sm text-[#86868B] leading-relaxed">
-              Every detail is considered: mathematical curve easings, tactile acoustic feedback, WCAG AAA accessibility, and dark/light ambient fidelity.
+              From the first Figma frame to deployment — and helping students do the same through hands-on projects at IT-Academy.
             </p>
           </div>
 

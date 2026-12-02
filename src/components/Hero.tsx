@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = () => {
           className="mt-6 text-lg sm:text-xl md:text-[22px] text-[#86868B] max-w-2xl mx-auto leading-relaxed font-normal"
         >
           Hello, I'm <span className="text-[#1D1D1F] font-medium">{portfolioData.personal.name}</span> — {portfolioData.personal.title}. 
-          Crafting human-centric interfaces with Apple-grade precision and fluid spring physics.
+          I build clean, user-friendly web applications and teach programming through practical projects.
         </motion.p>
 
         {/* Actions & CTA */}
@@ -113,13 +113,13 @@ export const Hero: React.FC<HeroProps> = () => {
               <span className="w-3 h-3 rounded-full bg-[#FFBD2E]/80 border border-[#DEA123]/50" />
               <span className="w-3 h-3 rounded-full bg-[#27C93F]/80 border border-[#1AAB29]/50" />
               <span className="text-xs text-[#86868B] ml-2 font-mono hidden sm:inline">
-                portfolio-craft.engine — 120fps
+                portfolio — React + Vite
               </span>
             </div>
             <div className="flex items-center gap-3 text-xs text-[#86868B]">
               <span className="inline-flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5 text-[#0071E3]" />
-                <span>Pixel-Perfect</span>
+                <span>Responsive</span>
               </span>
               <span className="inline-flex items-center gap-1">
                 <Layers className="w-3.5 h-3.5 text-[#5856D6]" />
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = () => {
               </div>
               <h4 className="text-sm font-semibold text-[#1D1D1F]">TypeScript & React</h4>
               <p className="text-xs text-[#86868B] mt-1">
-                Clean, robust component architecture with zero compromises on type safety and reusability.
+                Reusable, typed components built with React.js, Next.js and TypeScript.
               </p>
             </div>
 
@@ -144,9 +144,9 @@ export const Hero: React.FC<HeroProps> = () => {
               <div className="w-8 h-8 rounded-xl bg-purple-50 text-[#5856D6] flex items-center justify-center mb-3">
                 <Layers className="w-4 h-4" />
               </div>
-              <h4 className="text-sm font-semibold text-[#1D1D1F]">Apple HIG & Bento UX</h4>
+              <h4 className="text-sm font-semibold text-[#1D1D1F]">Clean UI/UX</h4>
               <p className="text-xs text-[#86868B] mt-1">
-                Spatial harmony, generous negative space, and intuitive tactile hierarchies.
+                Simple layouts and clear hierarchy, designed in Figma before a line of code.
               </p>
             </div>
 
@@ -154,9 +154,9 @@ export const Hero: React.FC<HeroProps> = () => {
               <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#34C759] flex items-center justify-center mb-3">
                 <Sparkles className="w-4 h-4" />
               </div>
-              <h4 className="text-sm font-semibold text-[#1D1D1F]">Fluid Physics</h4>
+              <h4 className="text-sm font-semibold text-[#1D1D1F]">Mentorship</h4>
               <p className="text-xs text-[#86868B] mt-1">
-                Silky spring physics with zero layout thrashing and butter-smooth frame rates.
+                Teaching students to build real projects step by step at IT-Academy.
               </p>
             </div>
           </div>

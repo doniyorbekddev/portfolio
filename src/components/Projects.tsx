@@ -34,7 +34,8 @@ export const Projects: React.FC = () => {
     };
   }, [selectedProject]);
 
-  const categories = ['All', 'Web App', 'Design System', 'AI Platform', 'Mobile & Web'];
+  // Only show filters for categories that actually have projects.
+  const categories = ['All', ...Array.from(new Set(portfolioData.projects.map((p) => p.category)))];
 
   const filteredProjects = activeFilter === 'All'
     ? portfolioData.projects
@@ -52,7 +53,7 @@ export const Projects: React.FC = () => {
             Selected Works.
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[#86868B] max-w-xl">
-            A curated collection of web applications, spatial interfaces, and design systems crafted with uncompromising standards.
+            Full-stack web applications built with React, Next.js, and TypeScript — from AI-assisted tools to business systems.
           </p>
         </div>
 

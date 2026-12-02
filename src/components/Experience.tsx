@@ -11,10 +11,10 @@ export const Experience: React.FC = () => {
           Experience & Trajectory
         </p>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight-apple text-[#1D1D1F]">
-          A track record of high-impact shipping.
+          Building, teaching, and shipping.
         </h2>
         <p className="mt-3 text-base sm:text-lg text-[#86868B]">
-          Leading frontend engineering teams and delivering resilient, design-driven software across startups and scale-ups.
+          From developing web applications to mentoring students and founding an IT academy.
         </p>
       </div>
 
@@ -71,13 +71,13 @@ export const Experience: React.FC = () => {
       {/* Career Resume / Recommendations note */}
       <div className="mt-10 p-6 rounded-2xl bg-white/60 border border-black/[0.05] flex flex-col sm:flex-row items-center justify-between gap-4">
         <span className="text-xs text-[#86868B] text-center sm:text-left">
-          Looking for a complete chronological resume, client references, or technical leadership deep-dives?
+          Want my full CV or more details about my projects?
         </span>
         <a
-          href={`mailto:${portfolioData.personal.contact.email}?subject=Resume & Leadership Inquiry`}
+          href={`mailto:${portfolioData.personal.contact.email}?subject=${encodeURIComponent("CV request")}`}
           className="apple-pill-btn bg-white hover:bg-black hover:text-white text-[#1D1D1F] border border-black/[0.08] text-xs px-4 py-2 font-medium shadow-sm transition-all flex items-center gap-1.5 shrink-0"
         >
-          <span>Request Full CV / Case Studies</span>
+          <span>Request Full CV</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>

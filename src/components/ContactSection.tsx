@@ -7,11 +7,26 @@ import {
   Send, 
   Github, 
   Linkedin, 
+  Instagram,
+  Facebook,
+  Youtube,
   Mail, 
   MessageCircle, 
   ArrowUpRight,
   Heart
 } from 'lucide-react';
+
+const contact = portfolioData.personal.contact;
+
+// Only channels with a real URL are rendered.
+const channels = [
+  { label: 'GitHub', sub: 'Code & projects', href: contact.github, Icon: Github, tint: 'bg-neutral-100 text-[#1D1D1F]' },
+  { label: 'LinkedIn', sub: 'Career', href: contact.linkedin, Icon: Linkedin, tint: 'bg-blue-50 text-blue-700' },
+  { label: 'Instagram', sub: '@doniyorbekdev_', href: contact.instagram, Icon: Instagram, tint: 'bg-pink-50 text-pink-600' },
+  { label: 'YouTube', sub: '@DoniyorbekDev', href: contact.youtube, Icon: Youtube, tint: 'bg-red-50 text-red-600' },
+  { label: 'Facebook', sub: 'Profile', href: contact.facebook, Icon: Facebook, tint: 'bg-blue-50 text-[#1877F2]' },
+  { label: 'Telegram', sub: 'Instant chat', href: contact.telegram, Icon: MessageCircle, tint: 'bg-blue-50 text-[#0071E3]' },
+].filter((c) => c.href);
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -29,6 +44,9 @@ export const ContactSection: React.FC = () => {
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !message) return;
+    const subject = `Portfolio inquiry from ${name}`;
+    const body = `${message}\n\n— ${name} (${email})`;
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setFormSent(true);
     setTimeout(() => {
       setName('');
@@ -52,10 +70,10 @@ export const ContactSection: React.FC = () => {
               Get in Touch
             </span>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight-apple text-[#1D1D1F] leading-[1.08]">
-              Let’s build something extraordinary together.
+              Let’s build something together.
             </h2>
             <p className="mt-5 text-base sm:text-lg text-[#86868B] leading-relaxed max-w-2xl">
-              Whether you are launching a 0-to-1 product, scaling an enterprise frontend architecture, or seeking advisory on design systems and fluid micro-interactions — my inbox is always open.
+              Whether you need a React or Next.js web application, a collaborator for your project, or a mentor to learn programming — my inbox is always open.
             </p>
 
             {/* One-click email copy bar */}
@@ -104,10 +122,10 @@ export const ContactSection: React.FC = () => {
                 >
                   <div className="flex items-center gap-2 font-semibold text-sm">
                     <Check className="w-4 h-4 text-emerald-600" />
-                    <span>Message received with gratitude!</span>
+                    <span>Your email app should open now</span>
                   </div>
                   <p className="text-xs text-emerald-700 mt-1">
-                    Thank you, {name || 'friend'}. I typically respond within 12 hours.
+                    Thank you, {name || 'friend'}! Just press send in your email app. If nothing opened, write to {contact.email}.
                   </p>
                 </motion.div>
               ) : (
@@ -165,61 +183,34 @@ export const ContactSection: React.FC = () => {
                 </h3>
                 
                 <div className="grid grid-cols-2 gap-3">
-                  <a
-                    href={portfolioData.personal.contact.telegram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.05] hover:bg-white hover:border-black/[0.1] hover:shadow-apple-sm transition-all flex items-center gap-3 group"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-blue-50 text-[#0071E3] flex items-center justify-center">
-                      <MessageCircle className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">Telegram</div>
-                      <div className="text-[11px] text-[#86868B]">Instant chat</div>
-                    </div>
-                  </a>
+                  {channels.map(({ label, sub, href, Icon, tint }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer me"
+                      className="p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.05] hover:bg-white hover:border-black/[0.1] hover:shadow-apple-sm transition-all flex items-center gap-3 group"
+                    >
+                      <div className={`w-8 h-8 rounded-full ${tint} flex items-center justify-center`}>
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">{label}</div>
+                        <div className="text-[11px] text-[#86868B] truncate">{sub}</div>
+                      </div>
+                    </a>
+                  ))}
 
                   <a
-                    href={portfolioData.personal.contact.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.05] hover:bg-white hover:border-black/[0.1] hover:shadow-apple-sm transition-all flex items-center gap-3 group"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-neutral-100 text-[#1D1D1F] flex items-center justify-center">
-                      <Github className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">GitHub</div>
-                      <div className="text-[11px] text-[#86868B]">Open source</div>
-                    </div>
-                  </a>
-
-                  <a
-                    href={portfolioData.personal.contact.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.05] hover:bg-white hover:border-black/[0.1] hover:shadow-apple-sm transition-all flex items-center gap-3 group"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center">
-                      <Linkedin className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">LinkedIn</div>
-                      <div className="text-[11px] text-[#86868B]">Trajectory</div>
-                    </div>
-                  </a>
-
-                  <a
-                    href={`mailto:${portfolioData.personal.contact.email}`}
-                    className="p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.05] hover:bg-white hover:border-black/[0.1] hover:shadow-apple-sm transition-all flex items-center gap-3 group"
+                    href={`mailto:${contact.email}`}
+                    className="col-span-2 p-3.5 rounded-2xl bg-[#FBFBFD] border border-black/[0.05] hover:bg-white hover:border-black/[0.1] hover:shadow-apple-sm transition-all flex items-center gap-3 group"
                   >
                     <div className="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center">
                       <Mail className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="text-xs font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">Direct Email</div>
-                      <div className="text-[11px] text-[#86868B]">doniyorbek@...</div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">Email</div>
+                      <div className="text-[11px] text-[#86868B] truncate">{contact.email}</div>
                     </div>
                   </a>
                 </div>
@@ -227,7 +218,7 @@ export const ContactSection: React.FC = () => {
 
               {/* Status Note */}
               <div className="mt-6 pt-4 border-t border-black/[0.04] text-xs text-[#86868B]">
-                Available for freelance contracts, fractional engineering leadership, and strategic product design.
+                Available for freelance projects, collaboration, and programming mentorship.
               </div>
             </div>
 
@@ -241,9 +232,9 @@ export const ContactSection: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <span>Crafted with pure care, React, Tailwind & Framer Motion</span>
+            <span>Built with React, Tailwind CSS & Framer Motion</span>
             <span className="inline-flex items-center gap-1 text-[#1D1D1F] font-medium">
-              <span>Apple HIG Inspired</span>
+              <span>Made in Uzbekistan</span>
               <Heart className="w-3 h-3 text-[#FF2D55] fill-current" />
             </span>
           </div>
